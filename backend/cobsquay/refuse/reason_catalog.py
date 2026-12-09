@@ -10,6 +10,7 @@ REASONS: dict[str, dict[str, str]] = {
     "esc_bad_follow": {"label": "ESC后继非法", "severity": "medium"},
     "cobs_code_oob": {"label": "COBS越界", "severity": "high"},
     "tail_garbage": {"label": "帧尾垃圾", "severity": "medium"},
+    "version_unregistered": {"label": "版本魔数未登记", "severity": "high"},
     "empty_frame": {"label": "空帧", "severity": "low"},
     "bad_hex": {"label": "十六进制非法", "severity": "low"},
 }

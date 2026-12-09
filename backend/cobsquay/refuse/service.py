@@ -31,6 +31,7 @@ class RefuseService:
             "missing_end": "缺END",
             "esc_truncated": "ESC半截",
             "tail_garbage": "尾垃圾",
+            "version_unregistered": "魔数未登记",
         }
         return mapping.get(code, "拒收")
 

@@ -30,9 +30,14 @@ def connect() -> sqlite3.Connection:
 
 
 @contextmanager
-def transaction() -> Iterator[sqlite3.Connection]:
+def transaction(immediate: bool = False) -> Iterator[sqlite3.Connection]:
+    """事务上下文。immediate=True 时 BEGIN IMMEDIATE，先取写锁再读写，
+    用于升册这类「读序号再写」的串行化场景，避免并发双写。"""
     conn = connect()
     try:
+        if immediate:
+            conn.isolation_level = None
+            conn.execute("BEGIN IMMEDIATE")
         yield conn
         conn.commit()
     except Exception:
@@ -124,6 +129,10 @@ CREATE TABLE IF NOT EXISTS hoist_audit (
     actor TEXT NOT NULL,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- 一喂一升：同一投喂在正式吊次册至多一行，争用下第二路必败。
+CREATE UNIQUE INDEX IF NOT EXISTS ux_formal_hoist_entries_feed
+    ON formal_hoist_entries(feed_id);
 """
 
 

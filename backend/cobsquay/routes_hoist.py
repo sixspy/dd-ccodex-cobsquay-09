@@ -65,3 +65,13 @@ def formal(body: FormalBody, user=Depends(require_user)):
 @router.get("/formal")
 def formal_list(berth_id: int | None = None, _user=Depends(require_user)):
     return {"items": _svc.list_formal(berth_id)}
+
+
+@router.get("/versions")
+def versions(_user=Depends(require_user)):
+    return {"items": _svc.list_versions()}
+
+
+@router.post("/versions/{version_id}/register")
+def register_version(version_id: int, user=Depends(require_user)):
+    return _svc.register_version(version_id=version_id, actor=user["username"])

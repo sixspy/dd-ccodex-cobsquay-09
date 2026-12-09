@@ -117,10 +117,13 @@
       <div class="panel table-panel">
         <h3>近期投喂</h3>
         <table>
-          <thead><tr><th>ID</th><th>泊位</th><th>吊具</th><th>预览</th><th>时间</th></tr></thead>
+          <thead><tr><th>ID</th><th>泊位</th><th>吊具</th><th>魔数</th><th>版本</th><th>交班</th><th>预览</th><th>时间</th></tr></thead>
           <tbody>
             <tr v-for="row in feeds" :key="row.id">
               <td>{{ row.id }}</td><td>{{ row.berth_code }}</td><td>{{ row.hoist_label }}</td>
+              <td class="mono">{{ row.magic_hex || '—' }}</td>
+              <td>{{ row.version_label || '—' }}</td>
+              <td><span :class="['pill', row.handoff_ready ? 'ok' : 'bad']">{{ row.handoff_label }}</span></td>
               <td class="mono">{{ row.payload_preview }}</td><td>{{ row.created_at }}</td>
             </tr>
           </tbody>
@@ -231,7 +234,7 @@
             feed_id: Number(this.feedId),
             frame_version_id: Number(this.versionId),
           });
-          this.$emit("toast", res.ok ? "已写入正式册 序" + res.sequence_no : res.error || "失败");
+          this.$emit("toast", res.ok ? "已写入正式册 序" + res.sequence_no : res.message || res.error || "失败");
           await this.load();
         } catch (e) {
           this.$emit("toast", e.message);
